@@ -1,0 +1,5 @@
+/* Estilos_modais.css */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal-head h3{font-size:13px;font-weight:600;}
+.modal-body{padding:14px 16px;overflow-y:auto;flex:1;}

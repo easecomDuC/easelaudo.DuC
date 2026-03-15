@@ -1,0 +1,63 @@
+<div class="page active" id="page-dados">
+
+    <div class="section">
+      <div class="sec-head"><span class="sec-label">Identificação & Cliente</span><div class="sec-line"></div></div>
+
+      <!-- Linha 1: Laudo, Data, OS, Técnico -->
+      <div style="display:grid;grid-template-columns:100px 130px 100px 1fr 34px;gap:8px;margin-bottom:8px;align-items:flex-end">
+        <div class="campo"><div class="campo-label">Laudo Nº</div><input type="number" id="laudo_num" maxlength="7" oninput=\"updateCounter('laudo_num',7)\" placeholder="1042" oninput="atualizarDisplay()"><span id="counter-laudo_num" class="char-counter">7</span></div>
+        <div class="campo"><div class="campo-label">Data de Emissão</div><input type="date" id="data_emissao" maxlength="10" oninput=\"updateCounter('data_emissao',10)\"><span id="counter-data_emissao" class="char-counter">10</span></div>
+        <div class="campo"><div class="campo-label">OS Nº</div><input type="text" id="os" maxlength="4" oninput="updateCounter('os',4)" placeholder="3958"><span id="counter-os" class="char-counter">4</span></div>
+        <div class="campo"><div class="campo-label">Técnico Responsável</div>
+          <input type="text" id="tecnico" maxlength="30" oninput="updateCounter('tecnico',30)" onblur="salvarTecnicoAtual()" placeholder="Nome do técnico" autocomplete="off"><span id="counter-tecnico" class="char-counter">30</span>
+        </div>
+        <div class="btn-gear" onclick="abrirModal('m-tecnicos')" title="Gerenciar técnicos">⚙</div>
+      </div>
+
+      <!-- Linha 2: Cliente, CNPJ, Série, Frequência -->
+      <div style="display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr;gap:8px;margin-bottom:8px;align-items:flex-start">
+        <div class="ac-wrap">
+          <div class="campo"><div class="campo-label">Nome / Razão Social</div>
+            <input type="text" id="cliente_nome" oninput=\"updateCounter('cliente_nome',135)\" maxlength="135" placeholder="Nome do cliente" autocomplete="off"
+              oninput="acCliente('nome')" onfocus="acCliente('nome')" onblur="setTimeout(fecharAc,200)"><span id="counter-cliente_nome" class="char-counter">135</span>
+          </div>
+          <div class="ac-list" id="ac-nome"></div>
+        </div>
+        <div class="ac-wrap">
+          <div class="campo"><div class="campo-label">CNPJ / CPF</div>
+            <input type="text" id="cliente_cnpj" oninput=\"updateCounter('cliente_cnpj',18)\" maxlength="18" placeholder="00.000.000/0001-00" autocomplete="off"
+              oninput="acCliente('cnpj')" onfocus="acCliente('cnpj')" onblur="setTimeout(fecharAc,200)"><span id="counter-cliente_cnpj" class="char-counter">18</span>
+          </div>
+          <div class="ac-list" id="ac-cnpj"></div>
+        </div>
+        <div class="campo"><div class="campo-label">Nº de Série</div><input type="text" id="num_serie" oninput=\"updateCounter('num_serie',32)\" maxlength="32" placeholder="SN-XXXXXXXX"><span id="counter-num_serie" class="char-counter">32</span></div>
+        <div class="campo"><div class="campo-label">Frequência</div><input type="text" id="frequencia" oninput=\"updateCounter('frequencia',14)\" maxlength="14" placeholder="162.500 MHz"><span id="counter-frequencia" class="char-counter">14</span></div>
+      </div>
+
+      <!-- Linha 3: Trabalho -->
+
+    </div>
+
+    <div class="section">
+      <div class="sec-head"><span class="sec-label">Diagnóstico</span><div class="sec-line"></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="campo"><div class="campo-label">Trabalho Realizado</div>
+          <div class="ac-wrap"><input type="text" id="trabalho" oninput=\"updateCounter('trabalho',62)\" maxlength="62" placeholder="Descreva o trabalho..." autocomplete="off" onfocus="sugerirDiagnostico('trabalho')" onblur="setTimeout(fecharAcDiag,200)">
+          <div class="ac-list" id="ac-diag-trabalho"></div></div>
+        </div>
+        <div class="campo"><div class="campo-label">Defeito Apresentado</div>
+          <div class="ac-wrap"><textarea id="defeito" oninput=\"updateCounter('defeito',114)\" maxlength="114" placeholder="Descreva o defeito..." onfocus="sugerirDiagnostico('defeito')" onblur="setTimeout(fecharAcDiag,200)"></textarea><span id="counter-defeito" class="char-counter" style="bottom:8px;right:8px">114</span>
+          <div class="ac-list" id="ac-diag-defeito"></div></div>
+        </div>
+        <div class="campo"><div class="campo-label">Perícia Realizada</div>
+          <div class="ac-wrap"><textarea id="pericia" oninput=\"updateCounter('pericia',114)\" maxlength="114" placeholder="Descreva a análise técnica..." onfocus="sugerirDiagnostico('pericia')" onblur="setTimeout(fecharAcDiag,200)"></textarea><span id="counter-pericia" class="char-counter" style="bottom:8px;right:8px">114</span>
+          <div class="ac-list" id="ac-diag-pericia"></div></div>
+        </div>
+        <div class="campo"><div class="campo-label">Conclusão</div>
+          <div class="ac-wrap"><textarea id="conclusao" oninput=\"updateCounter('conclusao',456)\" maxlength="456" style="min-height:86px" placeholder="Conclusão técnica..." onfocus="sugerirDiagnostico('conclusao')" onblur="setTimeout(fecharAcDiag,200)"></textarea><span id="counter-conclusao" class="char-counter" style="bottom:8px;right:8px">456</span>
+          <div class="ac-list" id="ac-diag-conclusao"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>

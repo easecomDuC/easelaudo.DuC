@@ -1,0 +1,62 @@
+<div class="sidebar">
+  <div class="sb-logo">
+    <img src="Imagem_da_logo.png" alt="EaseLaudo">
+  </div>
+  <div class="sb-body">
+
+    <!-- Navegação 3x -->
+    <div class="sb-grid">
+      <div class="sb-tile active" id="nav-dados" onclick="navTo('dados')"><span class="ico">📋</span>Dados</div>
+      <div class="sb-tile" id="nav-fotos" onclick="navTo('fotos')" style="position:relative">
+        <span class="ico">📷</span>Fotos
+        <span id="foto-badge" style="display:none;position:absolute;top:4px;right:4px;background:var(--accent);color:#fff;border-radius:9px;padding:1px 5px;font-size:9px;font-weight:700">0</span>
+      </div>
+      <div class="sb-tile" id="nav-previa" onclick="navTo('previa')"><span class="ico">👁</span>Prévia</div>
+    </div>
+
+    <div class="sb-sep"></div>
+
+    <!-- Memórias 3x -->
+    <div class="sb-grid">
+      <div class="sb-tile" onclick="abrirModal('m-tecnicos')"><span class="ico">👤</span>Técnicos</div>
+      <div class="sb-tile" onclick="abrirModal('m-defeitos')"><span class="ico">🔧</span>Defeitos</div>
+      <div class="sb-tile" onclick="abrirModal('m-clientes')"><span class="ico">🏢</span>Clientes</div>
+    </div>
+
+    <div class="sb-sep"></div>
+
+    <!-- Editar Laudo -->
+    <div class="editar-box">
+      <div class="editar-title">✏ Editar Laudo</div>
+      <div class="editar-field">
+        <input class="editar-input" id="busca-input" placeholder="1042/26 ou 3958..." onkeydown="if(event.key==='Enter')buscarLaudo()">
+        <span class="editar-lupa" onclick="buscarLaudo()">🔍</span>
+      </div>
+    </div>
+
+    <div class="sb-sep"></div>
+
+    <!-- Template -->
+    <div class="sb-tpl err" id="tpl-btn" onclick="document.getElementById('tpl-input').click()">
+      <span>📄</span><span id="tpl-label">Selecione o template</span>
+    </div>
+    <input type="file" id="tpl-input" accept=".doc,.docx" style="display:none" onchange="uploadTemplate(this)">
+
+    <!-- PC -->
+    <div class="sb-pc"><span>💻</span><span id="pc-label">...</span></div>
+
+    <div class="sb-sep"></div>
+
+    <!-- Ações -->
+    <button class="sb-btn sb-btn-red" onclick="limparForm()">🗑 Limpar Formulário</button>
+    <button class="sb-btn sb-btn-green" onclick="gerarLaudo()">⬇ Gerar Laudo</button>
+
+    <!-- Laudo num -->
+    <div style="margin-top:12px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+      <span style="font-size:11px;color:#00BFFF;font-weight:500;letter-spacing:.08em;text-transform:uppercase">Laudo</span>
+      <span id="laudo-display" style="background:#080c14;border:1px solid #1a2540;color:#ffffff;font-size:18px;font-weight:500;padding:3px 10px;border-radius:6px;letter-spacing:.04em;font-family:'JetBrains Mono',monospace">—</span>
+    </div>
+
+  </div>
+</div>
+

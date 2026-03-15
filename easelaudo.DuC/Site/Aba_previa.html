@@ -1,0 +1,69 @@
+<div class="page" id="page-previa">
+    <div class="preview-wrap" id="preview-wrap">
+
+      <!-- Cabeçalho idêntico ao template -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;border-bottom:2px solid #1a2540;padding-bottom:8px">
+        <img src="Imagem_da_logo.png" style="height:48px;object-fit:contain">
+        <div style="text-align:right">
+          <div style="font-size:11px;color:#00BFFF;font-weight:600;letter-spacing:.08em;text-transform:uppercase">Laudo Técnico</div>
+          <div style="font-size:18px;font-weight:600;color:#fff;font-family:'JetBrains Mono',monospace" id="pv-laudo-num">—</div>
+        </div>
+      </div>
+
+      <!-- Tabela de dados igual ao template -->
+      <table style="width:100%;border-collapse:collapse;margin-bottom:10px;font-size:12px">
+        <tr>
+          <td style="color:#00BFFF;font-weight:600;width:80px;padding:3px 6px">Data</td>
+          <td style="padding:3px 6px"><input class="pv-input" id="pv-data" oninput="pvSync('pv-data','data_emissao')" maxlength="10"></td>
+          <td style="color:#00BFFF;font-weight:600;width:60px;padding:3px 6px">OS</td>
+          <td style="padding:3px 6px"><input class="pv-input" id="pv-os" oninput="pvSync('pv-os','ordem_servico')" maxlength="4"></td>
+        </tr>
+        <tr>
+          <td style="color:#00BFFF;font-weight:600;padding:3px 6px">Técnico</td>
+          <td colspan="3" style="padding:3px 6px"><input class="pv-input" id="pv-tecnico" oninput="pvSync('pv-tecnico','tecnico')"></td>
+        </tr>
+        <tr>
+          <td style="color:#00BFFF;font-weight:600;padding:3px 6px">Cliente</td>
+          <td colspan="3" style="padding:3px 6px"><input class="pv-input" id="pv-cliente" oninput="pvSync('pv-cliente','cliente_nome')" maxlength="70"></td>
+        </tr>
+        <tr>
+          <td style="color:#00BFFF;font-weight:600;padding:3px 6px">CNPJ</td>
+          <td colspan="3" style="padding:3px 6px"><input class="pv-input" id="pv-cnpj" oninput="pvSync('pv-cnpj','cliente_cnpj')" maxlength="18"></td>
+        </tr>
+        <tr>
+          <td style="color:#00BFFF;font-weight:600;padding:3px 6px">Nº Série</td>
+          <td style="padding:3px 6px"><input class="pv-input" id="pv-serie" oninput="pvSync('pv-serie','num_serie')" maxlength="24"></td>
+          <td style="color:#00BFFF;font-weight:600;padding:3px 6px">Freq.</td>
+          <td style="padding:3px 6px"><input class="pv-input" id="pv-freq" oninput="pvSync('pv-freq','frequencia')" maxlength="8"></td>
+        </tr>
+      </table>
+
+      <!-- Seções de texto igual ao template -->
+      <div class="pv-sec">
+        <div class="pv-sec-title">Trabalho Realizado</div>
+        <textarea class="pv-textarea" id="pv-trabalho" oninput="pvSync('pv-trabalho','trabalho')" maxlength="50"></textarea>
+      </div>
+      <div class="pv-sec">
+        <div class="pv-sec-title">Defeito Apresentado</div>
+        <textarea class="pv-textarea" id="pv-defeito" oninput="pvSync('pv-defeito','defeito')" maxlength="100"></textarea>
+      </div>
+      <div class="pv-sec">
+        <div class="pv-sec-title">Perícia Realizada</div>
+        <textarea class="pv-textarea" id="pv-pericia" oninput="pvSync('pv-pericia','pericia')" maxlength="100"></textarea>
+      </div>
+      <div class="pv-sec">
+        <div class="pv-sec-title">Conclusão</div>
+        <textarea class="pv-textarea" id="pv-conclusao" oninput="pvSync('pv-conclusao','conclusao')" maxlength="400" style="min-height:70px"></textarea>
+      </div>
+
+      <!-- Fotos -->
+      <div style="margin-top:10px;border-top:1px solid #1a2540;padding-top:8px">
+        <div style="font-size:10px;color:#00BFFF;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Fotos</div>
+        <div class="pv-fotos" id="pv-fotos"></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</div>

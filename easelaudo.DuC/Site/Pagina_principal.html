@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EaseLaudo.DuC</title>
+  <link rel="icon" href="Imagem_do_icone.ico">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="Estilos_variaveis.css">
+  <link rel="stylesheet" href="Estilos_base.css">
+  <link rel="stylesheet" href="Estilos_sidebar.css">
+  <link rel="stylesheet" href="Estilos_campos.css">
+  <link rel="stylesheet" href="Estilos_previa.css">
+  <link rel="stylesheet" href="Estilos_fotos.css">
+  <link rel="stylesheet" href="Estilos_modais.css">
+  <link rel="stylesheet" href="Estilos_toast.css">
+  <link rel="stylesheet" href="Estilos_animacoes.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- Sidebar -->
+  <div id="slot-sidebar"></div>
+
+  <!-- Conteúdo -->
+  <div class="content">
+    <div id="slot-dados"></div>
+    <div id="slot-fotos"></div>
+    <div id="slot-previa"></div>
+  </div>
+
+</div>
+
+<!-- Modais -->
+<div id="slot-modais"></div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Carrega HTML das partes -->
+<script>
+async function carregarParte(id, arquivo) {
+  const r = await fetch(arquivo);
+  const t = await r.text();
+  document.getElementById(id).innerHTML = t;
+}
+
+Promise.all([
+  carregarParte('slot-sidebar',  'Sidebar.html'),
+  carregarParte('slot-dados',    'Aba_dados.html'),
+  carregarParte('slot-fotos',    'Aba_fotos.html'),
+  carregarParte('slot-previa',   'Aba_previa.html'),
+  carregarParte('slot-modais',   'Modais.html'),
+]).then(() => {
+  // Após carregar o HTML, carrega os scripts na ordem correta
+  const scripts = [
+    'Logica_estado.js',
+    'Logica_api.js',
+    'Logica_toast.js',
+    'Logica_contador.js',
+    'Logica_mascaras.js',
+    'Logica_modais.js',
+    'Logica_navegacao.js',
+    'Logica_sistema.js',
+    'Logica_template.js',
+    'Logica_tecnicos.js',
+    'Logica_clientes.js',
+    'Logica_autocomplete_cliente.js',
+    'Logica_autocomplete_defeito.js',
+    'Logica_autocomplete_diagnostico.js',
+    'Logica_fotos.js',
+    'Logica_previa.js',
+    'Logica_buscar_laudo.js',
+    'Logica_gerar.js',
+    'Logica_inicializacao.js',
+  ];
+
+  function carregarScript(i) {
+    if (i >= scripts.length) return;
+    const s = document.createElement('script');
+    s.src = scripts[i];
+    s.onload = () => carregarScript(i + 1);
+    document.body.appendChild(s);
+  }
+  carregarScript(0);
+});
+</script>
+
+</body>
+</html>

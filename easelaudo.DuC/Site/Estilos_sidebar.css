@@ -1,0 +1,11 @@
+/* Estilos_sidebar.css */
+.sidebar::-webkit-scrollbar{width:3px;}
+.sb-logo img{width:100%;height:auto;display:block;}
+.sb-body{padding:10px 8px;display:flex;flex-direction:column;gap:4px;flex:1;}
+.sb-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:2px;}
+.sb-tile .ico{font-size:16px;}
+.sb-tpl{padding:7px 10px;border-radius:7px;font-size:12px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:.12s;}
+/* Botões sidebar */
+.sb-btn{width:100%;padding:9px 10px;border-radius:7px;font-size:13px;font-weight:600;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;transition:.12s;}
+.sb-btn-red{background:#7f1d1d;color:#fca5a5;}
+.sb-btn-green{background:#14532d;color:#86efac;}

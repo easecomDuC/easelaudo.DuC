@@ -1,0 +1,4 @@
+/* Estilos_fotos.css */
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;}
+.img-foot{padding:6px 8px;display:flex;flex-direction:column;gap:4px;}
+.img-tools{display:flex;gap:3px;}

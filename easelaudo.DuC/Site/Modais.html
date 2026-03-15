@@ -1,0 +1,53 @@
+<!-- Modais.html -->
+<div class="modal-overlay" id="m-tecnicos">
+  <div class="modal">
+    <div class="modal-head"><h3>👤 Técnicos</h3><button class="modal-close" onclick="fecharModal('m-tecnicos')">×</button></div>
+    <div class="modal-body">
+      <div class="mem-list" id="lista-tecnicos"></div>
+      <div class="mem-add">
+        <input id="tec-nome" placeholder="Nome do técnico">
+        <input id="tec-pc" placeholder="Nome do PC (hostname) — opcional">
+        <button class="btn-sm btn-primary" onclick="adicionarTecnico()">+ Adicionar</button>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn-sm btn-secondary" onclick="fecharModal('m-tecnicos')">Cancelar</button><button class="btn-sm btn-primary" onclick="salvarTecnicos()">💾 Salvar</button></div>
+  </div>
+</div>
+
+<!-- MODAL DEFEITOS -->
+<div class="modal-overlay" id="m-defeitos">
+  <div class="modal" style="max-width:540px">
+    <div class="modal-head"><h3>🔧 Defeitos</h3><button class="modal-close" onclick="fecharModal('m-defeitos')">×</button></div>
+    <div class="modal-body">
+      <div class="mem-list" id="lista-defeitos"></div>
+      <div class="mem-add">
+        <input id="def-nome" placeholder="Nome do tipo de defeito">
+        <textarea id="def-trabalho" placeholder="Trabalho Realizado"></textarea>
+        <textarea id="def-defeito" placeholder="Defeito Apresentado"></textarea>
+        <textarea id="def-pericia" placeholder="Perícia Realizada"></textarea>
+        <textarea id="def-conclusao" placeholder="Conclusão"></textarea>
+        <button class="btn-sm btn-primary" onclick="adicionarDefeito()">+ Adicionar</button>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn-sm btn-secondary" onclick="fecharModal('m-defeitos')">Cancelar</button><button class="btn-sm btn-primary" onclick="salvarDefeitos()">💾 Salvar</button></div>
+  </div>
+</div>
+
+<!-- MODAL CLIENTES -->
+<div class="modal-overlay" id="m-clientes">
+  <div class="modal">
+    <div class="modal-head"><h3>🏢 Clientes</h3><button class="modal-close" onclick="fecharModal('m-clientes')">×</button></div>
+    <div class="modal-body">
+      <div class="mem-list" id="lista-clientes"></div>
+      <div class="mem-add">
+        <input id="cli-nome" placeholder="Nome / Razão Social">
+        <input id="cli-cnpj" placeholder="CNPJ / CPF">
+        <button class="btn-sm btn-primary" onclick="adicionarCliente()">+ Adicionar</button>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn-sm btn-secondary" onclick="fecharModal('m-clientes')">Cancelar</button><button class="btn-sm btn-primary" onclick="salvarClientes()">💾 Salvar</button></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
